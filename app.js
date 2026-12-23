@@ -1,6 +1,7 @@
 // Сайт для гравців. Новини, правила, Discord і стан сервера ті самі, що в лаунчері:
 // їх змінюють на сайті-адмінці, а лежать вони у launcher.json репозиторію гри.
 import { startFireflies } from './fireflies.js';
+import { reveal, startMotion } from './motion.js';
 
 const GAME = 'wxsdr/kurahivka-game';
 const LAUNCHER = 'wxsdr/kurahivka-launcher';
@@ -49,6 +50,7 @@ function renderNews() {
   const list = all ? news : news.slice(0, SHOWN);
   $('news-list').replaceChildren(...(list.length ? list.map(card) : [element('p', 'muted', 'Новин ще немає. Щойно вони з’являться, ви побачите їх тут і в лаунчері.')]));
   $('more').hidden = all || news.length <= SHOWN;
+  reveal($('news-list').children);
 }
 
 function card(item, index) {
@@ -123,6 +125,7 @@ let checked = Date.now();
 document.addEventListener('visibilitychange', async () => {
   if (!document.hidden && Date.now() - checked > 120000) { checked = Date.now(); show(await load()); }
 });
+startMotion();
 startFireflies($('fireflies'));
 showVersion();
 show(await load());

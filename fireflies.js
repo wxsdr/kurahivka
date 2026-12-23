@@ -17,7 +17,7 @@ export function startFireflies(canvas, count = 26) {
   let last = 0;
   requestAnimationFrame(function draw(now) {
     requestAnimationFrame(draw);
-    if (now - last < 32) return;
+    if (scrollY > innerHeight || now - last < 15) return; // Нижче першого екрана їх не видно.
     last = now;
     const [width, height] = [innerWidth, innerHeight];
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }

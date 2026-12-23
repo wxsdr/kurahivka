@@ -18,6 +18,7 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
+<div class="read" aria-hidden="true"></div>
 <a class="skip" href="#main">До змісту</a>
 <header class="top">
   <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="34" height="34">Курахівка <b>RP</b></a>
@@ -28,9 +29,10 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <img class="view" src="assets/sunset.jpg" alt="Троє друзів ідуть вулицею села на заході сонця" width="1920" height="1080" fetchpriority="high">
     <canvas id="fireflies" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1>Твоє село.<br>Твоя історія.</h1>
+      <h1><span><b>Твоє село.</b></span> <span><b>Твоя історія.</b></span></h1>
       <p class="lead">Рольова гра від першого лиця про життя в українському селі. На одному сервері до 20 гравців: працюйте, рибальте, купуйте дім і машину.</p>
       <div class="get">
         <a class="download" href="https://github.com/wxsdr/kurahivka-launcher/releases/latest/download/KurahivkaSetup.exe">
@@ -39,6 +41,17 @@
         <p class="muted">Windows 10 або 11, 64-bit<span id="version"></span></p>
       </div>
       <p id="state" class="state" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="day" id="day" aria-labelledby="day-title">
+    <h2 id="day-title" class="wrap">Один день у селі</h2>
+    <div class="stage">
+      <figure class="on"><img src="assets/morning.jpg" alt="Лавка біля води вранці" width="1600" height="900" loading="lazy"><figcaption><h3>Ранок</h3><p>На воді тихо. Саме час закинути вудку.</p></figcaption></figure>
+      <figure><img src="assets/day.jpg" alt="Село з висоти вдень" width="1600" height="900" loading="lazy"><figcaption><h3>День</h3><p>Вулиці, крамниці, базарчик. Беріть зміну й заробляйте гривні.</p></figcaption></figure>
+      <figure><img src="assets/campfire.jpg" alt="Друзі біля багаття на березі" width="1600" height="900" loading="lazy"><figcaption><h3>Вечір</h3><p>Збирайтеся з друзями біля вогню на березі.</p></figcaption></figure>
+      <figure><img src="assets/night.jpg" alt="Автосалон уночі" width="1600" height="900" loading="lazy"><figcaption><h3>Ніч</h3><p>Дороги порожні, у вітринах світло. Увімкніть музику й просто їдьте.</p></figcaption></figure>
+      <div class="sky" aria-hidden="true"><span id="clock">06:00</span><i></i></div>
     </div>
   </section>
 
@@ -53,12 +66,18 @@
     <h2 id="game-title">Чим зайнятися в селі</h2>
     <div class="places">
       <article class="wide"><img src="assets/pond.jpg" alt="Ставок біля села" width="1280" height="720" loading="lazy"><div><h3>Рибалка</h3><p>Зберіть снасть, замішайте прикормку й знайдіть місце, де клює. Риба зважає на погоду, глибину і час доби, а спійману купує скупник на базарчику.</p></div></article>
-      <article><img src="assets/farm.jpg" alt="Ферма за селом" width="1280" height="720" loading="lazy"><div><h3>Робота</h3><p>Шахтар, лісоруб, пекар або кур’єр. Візьміть зміну в бригадира, виконайте її й отримайте гривні.</p></div></article>
-      <article><img src="assets/street.jpg" alt="Сільська вулиця" width="1280" height="720" loading="lazy"><div><h3>Дім</h3><p>У селі продають 20 будинків. Купіть свій, розставте меблі як захочете й замикайте двері на ніч.</p></div></article>
-      <article><img src="assets/center.jpg" alt="Центр села" width="1280" height="720" loading="lazy"><div><h3>Машина</h3><p>Автосалон «Колесо» продає авто. У кожного своє пальне, знос і тюнінг, і стоятиме воно там, де ви його лишили.</p></div></article>
-      <article><img src="assets/square.jpg" alt="Сільська площа" width="1280" height="720" loading="lazy"><div><h3>Телефон</h3><p>Чати, дзвінки голосом, камера з галереєю, музика й два банки з картками, переказами та кредитами.</p></div></article>
-      <article class="wide"><img src="assets/night.jpg" alt="Село вночі" width="1280" height="720" loading="lazy"><div><h3>Ваш персонаж</h3><p>Обличчя, зачіску й статуру створюють у редакторі просто в лаунчері. Одяг чекає в магазині «Нитка», тату в салоні «Чорнило».</p></div></article>
+      <article><img src="assets/farm.jpg" alt="Пекарня за селом" width="1280" height="720" loading="lazy"><div><h3>Робота</h3><p>Шахтар, лісоруб, пекар або кур’єр. Візьміть зміну в бригадира, виконайте її й отримайте гривні.</p></div></article>
+      <article><img src="assets/villas.jpg" alt="Будинки району Вишневе" width="1280" height="720" loading="lazy"><div><h3>Дім</h3><p>У селі продають 20 будинків. Купіть свій, розставте меблі як захочете й замикайте двері на ніч.</p></div></article>
+      <article><img src="assets/garage.jpg" alt="Автосалон «Колесо»" width="1280" height="720" loading="lazy"><div><h3>Машина</h3><p>Автосалон «Колесо» продає авто. У кожного своє пальне, знос і тюнінг, і стоятиме воно там, де ви його лишили.</p></div></article>
+      <article><img src="assets/street.jpg" alt="Вулиця біля парку" width="1280" height="720" loading="lazy"><div><h3>Телефон</h3><p>Чати, дзвінки голосом, камера з галереєю, музика й два банки з картками, переказами та кредитами.</p></div></article>
+      <article class="wide"><img src="assets/square.jpg" alt="Двоє біля магазину одягу «Нитка»" width="1280" height="720" loading="lazy"><div><h3>Ваш персонаж</h3><p>Обличчя, зачіску й статуру створюють у редакторі просто в лаунчері. Одяг чекає в магазині «Нитка», тату в салоні «Чорнило».</p></div></article>
     </div>
+  </section>
+
+  <section class="album" id="album" aria-labelledby="album-title">
+    <h2 id="album-title" class="wrap">Прогуляйтеся селом</h2>
+    <div class="strip"><img src="assets/road.jpg" alt="Машина на дорозі до села" width="960" height="540" loading="lazy"><img src="assets/hut.jpg" alt="Стара сільська хата" width="960" height="540" loading="lazy"><img src="assets/center.jpg" alt="Рожевий вечір у центрі" width="960" height="540" loading="lazy"><img src="assets/forest.jpg" alt="Пасіка на узліссі" width="960" height="540" loading="lazy"></div>
+    <div class="strip back"><img src="assets/reservoir.jpg" alt="Багаття біля водосховища" width="960" height="540" loading="lazy"><img src="assets/overcast.jpg" alt="Похмурий день на головній вулиці" width="960" height="540" loading="lazy"><img src="assets/mist.jpg" alt="Туман над лісовим ставком" width="960" height="540" loading="lazy"><img src="assets/dusk.jpg" alt="Багаття в сутінках" width="960" height="540" loading="lazy"></div>
   </section>
 
   <section class="wrap" id="start" aria-labelledby="start-title">
@@ -84,6 +103,14 @@
     <details><summary>Скільки місця потрібно?</summary><p>Для встановлення звільніть на диску хоча б 1 ГБ. Сам лаунчер займає близько 250 МБ.</p></details>
     <details><summary>«Грати» не підключає до сервера. Що робити?</summary><p>Подивіться стан сервера на головній у лаунчері. Якщо там «Вимкнено», сервер зараз не працює, спробуйте пізніше.</p></details>
     <details><summary>Як видалити лаунчер?</summary><p>Відкрийте «Параметри» Windows, розділ «Програми», знайдіть «Курахівка RP» і натисніть «Видалити».</p></details>
+  </section>
+
+  <section class="last" aria-labelledby="last-title">
+    <img src="assets/panorama.jpg" alt="Вечір над селом" width="1920" height="1080" loading="lazy">
+    <div class="wrap">
+      <h2 id="last-title">Село вже чекає</h2>
+      <a class="download" href="https://github.com/wxsdr/kurahivka-launcher/releases/latest/download/KurahivkaSetup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>Завантажити лаунчер</a>
+    </div>
   </section>
 </main>
 
