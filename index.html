@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://raw.githubusercontent.com; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Курахівка RP: рольова гра про українське село</title>
+<meta name="description" content="Рольова гра від першого лиця про життя в українському селі. Робота, рибалка, власний дім і машина, до 20 гравців на сервері. Завантажте лаунчер для Windows.">
+<meta name="theme-color" content="#120E1C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Курахівка RP">
+<meta property="og:description" content="Твоє село. Твоя історія. Рольова гра для Windows.">
+<meta property="og:image" content="https://wxsdr.github.io/kurahivka/assets/sunset.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/Nunito-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">До змісту</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="34" height="34">Курахівка <b>RP</b></a>
+  <nav aria-label="Розділи">
+    <a href="#news">Новини</a><a href="#game">Про гру</a><a href="#start">Як почати</a><a href="#help">Питання</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <canvas id="fireflies" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Твоє село.<br>Твоя історія.</h1>
+      <p class="lead">Рольова гра від першого лиця про життя в українському селі. На одному сервері до 20 гравців: працюйте, рибальте, купуйте дім і машину.</p>
+      <div class="get">
+        <a class="download" href="https://github.com/wxsdr/kurahivka-launcher/releases/latest/download/KurahivkaSetup.exe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>Завантажити лаунчер
+        </a>
+        <p class="muted">Windows 10 або 11, 64-bit<span id="version"></span></p>
+      </div>
+      <p id="state" class="state" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="news" aria-labelledby="news-title">
+    <h2 id="news-title">Новини</h2>
+    <div id="news-list" class="news" aria-live="polite"><p class="muted">Завантажую новини…</p></div>
+    <button id="more" type="button" hidden>Показати всі новини</button>
+    <noscript><p class="muted">Щоб побачити новини, увімкніть JavaScript.</p></noscript>
+  </section>
+
+  <section class="wrap" id="game" aria-labelledby="game-title">
+    <h2 id="game-title">Чим зайнятися в селі</h2>
+    <div class="places">
+      <article class="wide"><img src="assets/pond.jpg" alt="Ставок біля села" width="1280" height="720" loading="lazy"><div><h3>Рибалка</h3><p>Зберіть снасть, замішайте прикормку й знайдіть місце, де клює. Риба зважає на погоду, глибину і час доби, а спійману купує скупник на базарчику.</p></div></article>
+      <article><img src="assets/farm.jpg" alt="Ферма за селом" width="1280" height="720" loading="lazy"><div><h3>Робота</h3><p>Шахтар, лісоруб, пекар або кур’єр. Візьміть зміну в бригадира, виконайте її й отримайте гривні.</p></div></article>
+      <article><img src="assets/street.jpg" alt="Сільська вулиця" width="1280" height="720" loading="lazy"><div><h3>Дім</h3><p>У селі продають 20 будинків. Купіть свій, розставте меблі як захочете й замикайте двері на ніч.</p></div></article>
+      <article><img src="assets/center.jpg" alt="Центр села" width="1280" height="720" loading="lazy"><div><h3>Машина</h3><p>Автосалон «Колесо» продає авто. У кожного своє пальне, знос і тюнінг, і стоятиме воно там, де ви його лишили.</p></div></article>
+      <article><img src="assets/square.jpg" alt="Сільська площа" width="1280" height="720" loading="lazy"><div><h3>Телефон</h3><p>Чати, дзвінки голосом, камера з галереєю, музика й два банки з картками, переказами та кредитами.</p></div></article>
+      <article class="wide"><img src="assets/night.jpg" alt="Село вночі" width="1280" height="720" loading="lazy"><div><h3>Ваш персонаж</h3><p>Обличчя, зачіску й статуру створюють у редакторі просто в лаунчері. Одяг чекає в магазині «Нитка», тату в салоні «Чорнило».</p></div></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Як почати</h2>
+    <ol class="steps">
+      <li><h3>Встановіть лаунчер</h3><p>Завантажте установник, відкрийте його й натисніть «Встановити». Права адміністратора не потрібні.</p></li>
+      <li><h3>Створіть акаунт</h3><p>Придумайте нікнейм і пароль. Під цим іменем вас бачитимуть у селі.</p></li>
+      <li><h3>Встановіть гру</h3><p>Натисніть «Встановити гру» на головній. Далі лаунчер оновлюватиме її сам.</p></li>
+      <li><h3>Натисніть «Грати»</h3><p>Лаунчер одразу підключить вас до спільного сервера.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="rules" aria-labelledby="rules-title" hidden>
+    <h2 id="rules-title">Правила сервера</h2>
+    <p id="rules-text" class="pre"></p>
+  </section>
+
+  <section class="wrap" id="help" aria-labelledby="help-title">
+    <h2 id="help-title">Питання</h2>
+    <details><summary>Windows показує синє вікно з попередженням. Чому?</summary><p>Установник не має платного цифрового підпису, тому Windows ще не знає його автора. Якщо ви завантажили файл із цього сайту, натисніть «Докладніше», а потім кнопку запуску. Файл з іншого місця краще не відкривати.</p></details>
+    <details><summary>Як повністю закрити лаунчер?</summary><p>Хрестик ховає лаунчер у трей, біля годинника. Щоб закрити його зовсім, клацніть значок правою кнопкою і виберіть «Вихід».</p></details>
+    <details><summary>Куди встановлюється гра?</summary><p>У папку <code>game</code> поруч із лаунчером. Папку лаунчера вибирають під час встановлення, а папку гри можна змінити на головній до її завантаження.</p></details>
+    <details><summary>Скільки місця потрібно?</summary><p>Для встановлення звільніть на диску хоча б 1 ГБ. Сам лаунчер займає близько 250 МБ.</p></details>
+    <details><summary>«Грати» не підключає до сервера. Що робити?</summary><p>Подивіться стан сервера на головній у лаунчері. Якщо там «Вимкнено», сервер зараз не працює, спробуйте пізніше.</p></details>
+    <details><summary>Як видалити лаунчер?</summary><p>Відкрийте «Параметри» Windows, розділ «Програми», знайдіть «Курахівка RP» і натисніть «Видалити».</p></details>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Курахівка RP, гра від друзів для друзів.</p>
+  <p><a id="discord" href="#top" hidden>Discord</a> <a href="https://github.com/wxsdr/kurahivka-launcher/releases">Усі версії лаунчера</a></p>
+</footer>
+
+<dialog id="story" aria-labelledby="story-title">
+  <button type="button" class="close" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg></button>
+  <img id="story-image" alt="" hidden>
+  <p id="story-meta" class="muted"></p>
+  <h2 id="story-title"></h2>
+  <p id="story-text" class="pre"></p>
+</dialog>
+</body>
+</html>
